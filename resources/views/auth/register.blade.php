@@ -215,7 +215,7 @@
 
     .form-subtitle a:hover { color: var(--gold-light); }
 
-    /* -- ROLE SELECTOR --*/
+    /* -- ROLE SELECTOR -- */
     .role-selector {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -501,7 +501,7 @@
     <div class="form-header">
         <div class="form-tag"><i class="bi bi-person-plus-fill"></i> Free Account</div>
         <h2 class="form-title">Create Account</h2>
-        <p class="form-subtitle">Already have an account? <a href="{{ route('login') }}">Sign in here</a></p>
+        <p class="form-subtitle">Already have an account? <a href="/login">Sign in here</a></p>
     </div>
 
     @if ($errors->any())
@@ -511,8 +511,8 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+    <form method="POST" action="/register">
+        <input type="hidden" name="_token" value="<?php echo csrf_token(); ?>">
 
         <!-- Role Selector -->
         <div class="section-label">I want to join as</div>
@@ -541,18 +541,17 @@
                 <label class="form-label" for="name">Full Name</label>
                 <div class="input-wrapper">
                     <i class="bi bi-person-fill input-icon"></i>
-                    <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" value="{{ old('name') }}" required autofocus>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" value="" required autofocus>
                 </div>
-                @error('name')
-                    <div class="field-error"><i class="bi bi-exclamation-circle"></i> {{ $message }}</div>
-                @enderror
+                
+                    <div class="field-error"><i class="bi bi-exclamation-circle"></i> </div>
+                
             </div>
             <div class="form-group">
                 <label class="form-label" for="phone">Phone (optional)</label>
-    
                 <div class="input-wrapper">
                     <i class="bi bi-telephone-fill input-icon"></i>
-                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 234 567" value="{{ old('phone') }}">
+                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 234 567" value="">
                 </div>
             </div>
         </div>
@@ -562,11 +561,11 @@
             <label class="form-label" for="email">Email Address</label>
             <div class="input-wrapper">
                 <i class="bi bi-envelope-fill input-icon"></i>
-                <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" value="{{ old('email') }}" required>
+                <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" value="" required>
             </div>
-            @error('email')
-                <div class="field-error"><i class="bi bi-exclamation-circle"></i> {{ $message }}</div>
-            @enderror
+            
+                <div class="field-error"><i class="bi bi-exclamation-circle"></i> </div>
+            
         </div>
 
         <!-- Password Row -->
@@ -580,9 +579,9 @@
                         <i class="bi bi-eye-fill" id="eye1"></i>
                     </button>
                 </div>
-                @error('password')
-                    <div class="field-error"><i class="bi bi-exclamation-circle"></i> {{ $message }}</div>
-                @enderror
+                
+                    <div class="field-error"><i class="bi bi-exclamation-circle"></i> </div>
+                
             </div>
             <div class="form-group">
                 <label class="form-label" for="password_confirmation">Confirm</label>
@@ -603,7 +602,7 @@
     </form>
 
     <div class="login-prompt">
-        Already have an account? <a href="{{ route('login') }}">Sign in →</a>
+        Already have an account? <a href="/login">Sign in →</a>
     </div>
 </div>
 
