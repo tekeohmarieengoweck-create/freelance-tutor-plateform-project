@@ -21,10 +21,10 @@ class StudentDashboardController extends Controller
             ->take(5)
             ->get();
 
-        $totalLessons    = $student->lessonsAsStudent()->count();
-        $completedLessons= $student->lessonsAsStudent()->completed()->count();
-        $totalSpent      = $student->payments()->completed()->sum('amount');
-        $unreadMessages  = $student->receivedMessages()->unread()->count();
+        $totalLessons     = $student->lessonsAsStudent()->count();
+        $completedLessons = $student->lessonsAsStudent()->completed()->count();
+        $totalSpent       = $student->payments()->where('status', 'completed')->sum('amount');
+        $unreadMessages   = $student->receivedMessages()->where('is_read', false)->count();
 
         $availableTutors = User::tutors()
             ->active()
@@ -40,8 +40,20 @@ class StudentDashboardController extends Controller
         ));
     }
 
-    public function lessons() { return view('student.lessons'); }
-    public function tutors()  { return view('student.tutors');  }
+    public function lessons()
+    {
+        $lessons = auth()->user()->lessonsAsStudent()
+            ->with('tutor')
+            ->when(request('status') && request('status') !== 'all', function($q) {
+                $q->where('status', request('status'));
+            })
+            ->orderBy('scheduled_at', 'desc')
+            ->paginate(10);
+
+        return view('student.lessons', compact('lessons'));
+    }
+
+    public function tutors()  { return view('student.tutors');}
     public function payments(){ return view('student.payments');}
     public function messages(){ return view('student.messages');}
 }

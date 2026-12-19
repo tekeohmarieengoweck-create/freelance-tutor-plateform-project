@@ -1,29 +1,28 @@
 <?php
-// ════════════════════════════════════════════════════════════════
-// File: app/Models/Lesson.php
-// ════════════════════════════════════════════════════════════════
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Lesson extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
-        'student_id', 'tutor_id', 'subject', 'description',
-        'scheduled_at', 'duration_minutes', 'price',
-        'status', 'notes', 'meeting_link',
+        'student_id',
+        'tutor_id',
+        'subject',
+        'description',
+        'scheduled_at',
+        'duration_minutes',
+        'price',
+        'status',
+        'notes',
+        'meeting_link',
     ];
 
     protected $casts = [
         'scheduled_at' => 'datetime',
-        'price'        => 'decimal:2',
     ];
 
-    // Relationships
     public function student()
     {
         return $this->belongsTo(User::class, 'student_id');
@@ -39,25 +38,18 @@ class Lesson extends Model
         return $this->hasOne(Payment::class);
     }
 
-    // Scopes
+    public function review()
+    {
+        return $this->hasOne(Review::class);
+    }
+
     public function scopeUpcoming($query)
     {
-        return $query->where('scheduled_at', '>=', now())
-                     ->whereIn('status', ['pending', 'confirmed']);
+        return $query->where('scheduled_at', '>', now());
     }
 
     public function scopeCompleted($query)
     {
         return $query->where('status', 'completed');
-    }
-
-    public function scopeForStudent($query, $studentId)
-    {
-        return $query->where('student_id', $studentId);
-    }
-
-    public function scopeForTutor($query, $tutorId)
-    {
-        return $query->where('tutor_id', $tutorId);
     }
 }

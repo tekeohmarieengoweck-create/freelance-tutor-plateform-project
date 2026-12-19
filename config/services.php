@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'notchpay' => [
+        'public_key' => env('NOTCHPAY_PUBLIC_KEY'),
+        'private_key' => env('NOTCHPAY_PRIVATE_KEY'),
+        'hash_key' => env('NOTCHPAY_HASH_KEY'),
+    ],
+
 ];

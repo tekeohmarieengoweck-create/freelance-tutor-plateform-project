@@ -41,7 +41,7 @@
         min-height: 100vh;
     }
 
-    /* ── SIDEBAR ── */
+    /* -- SIDEBAR -- */
     .sidebar {
         position: fixed;
         top: 0; left: 0; bottom: 0;
@@ -194,7 +194,7 @@
         font-weight: 500;
     }
 
-    /* ── TOP NAV ── */
+    /* -- TOP NAV -- */
     .top-nav {
         position: fixed;
         top: 0; left: 0; right: 0;
@@ -271,14 +271,14 @@
 
     .nav-avatar:hover { box-shadow: 0 0 0 3px rgba(201,148,42,0.3); }
 
-    /* ── MAIN ── */
+    /* -- MAIN -- */
     .main-content {
         margin-left: var(--sidebar-w);
         margin-top: var(--topnav-h);
         padding: 32px 32px 48px;
     }
 
-    /* ── HERO ── */
+    /* -- HERO -- */
     .hero-banner {
         background: linear-gradient(135deg, var(--dark-900) 0%, #1a1200 60%, #2a1f00 100%);
         border: 1px solid rgba(201,148,42,0.2);
@@ -388,7 +388,7 @@
         flex-shrink: 0;
     }
 
-    /* ── STATS ── */
+    /* -- STATS -- */
     .stats-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -454,7 +454,7 @@
         letter-spacing: 0.05em;
     }
 
-    /* ── BOTTOM GRID ── */
+    /* -- BOTTOM GRID -- */
     .bottom-grid {
         display: grid;
         grid-template-columns: 1fr 360px;
@@ -497,7 +497,7 @@
 
     .card-body { padding: 8px 0; }
 
-    /* ── USER ROWS ── */
+    /* -- USER ROWS -- */
     .user-item {
         display: flex;
         align-items: center;
@@ -554,7 +554,7 @@
     .role-tutor { background: rgba(201,148,42,0.12); color: var(--gold-light); }
     .role-admin { background: rgba(220,38,38,0.12); color: #f87171; }
 
-    /* ── QUICK STATS SIDE ── */
+    /* -- QUICK STATS SIDE -- */
     .quick-stat {
         display: flex;
         align-items: center;
@@ -598,7 +598,7 @@
     .empty-state i { font-size: 2.5rem; margin-bottom: 10px; opacity: 0.3; display: block; }
     .empty-state p { font-size: 0.875rem; }
 
-    /* ── PENDING TUTORS BADGE ── */
+    /* -- PENDING TUTORS BADGE -- */
     .pending-banner {
         display: flex;
         align-items: center;
@@ -634,7 +634,7 @@
 
     .btn-review:hover { background: var(--gold-light); transform: translateY(-1px); color: var(--dark-900); }
 
-    /* ── ANIMATIONS ── */
+    /* -- ANIMATIONS -- */
     @keyframes fadeUp {
         from { opacity: 0; transform: translateY(18px); }
         to { opacity: 1; transform: translateY(0); }
@@ -660,19 +660,19 @@
         </div>
     </div>
 
-```
+
 <nav class="sidebar-nav">
     <div class="nav-section-label">Overview</div>
-    <a href="#" class="nav-item active">
+    <a href="{{ route('admin.dashboard') }}" class="nav-item active">
         <i class="bi bi-grid-fill"></i> Dashboard
     </a>
-    <a href="#" class="nav-item">
+    <a href="{{ route('admin.users') }}" class="nav-item">
         <i class="bi bi-people-fill"></i> Users
         @if(isset($totalUsers))
             <span class="nav-badge">{{ $totalUsers }}</span>
         @endif
     </a>
-    <a href="#" class="nav-item">
+    <a href="{{ route('admin.tutors') }}" class="nav-item">
         <i class="bi bi-mortarboard-fill"></i> Tutors
         @if(isset($pendingTutors) && $pendingTutors > 0)
             <span class="nav-badge">{{ $pendingTutors }}</span>
@@ -686,7 +686,7 @@
     <a href="#" class="nav-item">
         <i class="bi bi-calendar3"></i> Lessons
     </a>
-    <a href="#" class="nav-item">
+    <a href="{{ route('admin.payments') }}" class="nav-item">
         <i class="bi bi-currency-dollar"></i> Payments
     </a>
     <a href="#" class="nav-item">
@@ -713,7 +713,7 @@
         </div>
     </div>
 </div>
-```
+
 
 </div>
 
@@ -742,14 +742,14 @@
 
 <div class="main-content">
 
-```
+
 <!-- Hero Banner -->
 <div class="hero-banner">
     <div class="hero-text">
         <h1>Welcome,<br>{{ explode(' ', auth()->user()->name)[0] }}</h1>
         <p>You have {{ $pendingTutors ?? 0 }} tutors awaiting verification and {{ $totalUsers ?? 0 }} total users on the platform.</p>
         <div class="hero-actions">
-            <a href="#" class="hero-cta">
+            <a href="{{ route('admin.users') }}" class="hero-cta">
                 <i class="bi bi-people-fill"></i> Manage Users
             </a>
             <a href="#" class="hero-cta-outline">
@@ -791,7 +791,7 @@
     <div class="card">
         <div class="card-header">
             <span class="card-title">Recent Users</span>
-            <a href="#" class="card-link">View All <i class="bi bi-arrow-right"></i></a>
+            <a href="{{ route('admin.users') }}" class="card-link">View All <i class="bi bi-arrow-right"></i></a>
         </div>
         <div class="card-body">
             @forelse($recentUsers ?? [] as $user)
@@ -829,7 +829,7 @@
                 <div class="pending-banner-text">
                     {{ $pendingTutors }} tutor{{ $pendingTutors > 1 ? 's' : '' }} awaiting review
                 </div>
-                <a href="#" class="btn-review">Review</a>
+                <a href="{{ route('admin.tutors') }}" class="btn-review">Review</a>
             </div>
         </div>
         @endif
@@ -884,7 +884,6 @@
     </div>
 
 </div>
-```
 
 </div>
 

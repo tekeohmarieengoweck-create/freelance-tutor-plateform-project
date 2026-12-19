@@ -10,6 +10,7 @@ use App\Models\Payment;
 use App\Models\Lesson;
 use App\Models\Message;
 use App\Models\TutorProfile;
+use App\Models\Review;
 
 /**
  * File: app/Models/User.php
@@ -104,6 +105,18 @@ class User extends Authenticatable
     public function tutorProfile()
     {
         return $this->hasOne(TutorProfile::class, 'user_id');
+    }
+
+    /** Reviews this user wrote as a student */
+    public function reviewsGiven()
+    {
+        return $this->hasMany(Review::class, 'student_id');
+    }
+
+    /** Reviews this user received as a tutor */
+    public function reviewsReceived()
+    {
+        return $this->hasMany(Review::class, 'tutor_id');
     }
 
     // ─── Scopes ───────────────────────────────────────────────────────────────

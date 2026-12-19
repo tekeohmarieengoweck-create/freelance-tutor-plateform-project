@@ -16,6 +16,7 @@ class Message extends Model
     protected $fillable = [
         'sender_id', 'receiver_id', 'content',
         'is_read', 'read_at', 'lesson_id',
+        'message'
     ];
 
     protected $casts = [
